@@ -1,6 +1,6 @@
 {
   "name": "aether-finops-mcp",
-  "version": "18.0.3",
+  "version": "18.2.0",
   "description": "Zero-Egress 6-Language Deterministic AST FinOps Auditor, OWASP LLM01 Taint Analyzer, Reversible GDPR/HIPAA Vault & MCP Server.",
   "main": "core/aether-engine.js",
   "bin": {

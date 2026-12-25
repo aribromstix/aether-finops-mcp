@@ -1,8 +1,8 @@
-# AETHER v18.0 — Zero-Egress LLM FinOps, OWASP LLM01 AppSec & Reversible GDPR/HIPAA Vault
+# AETHER v18.2 — Zero-Egress LLM FinOps, OWASP LLM01 AppSec & Reversible GDPR/HIPAA Vault
 
-[![AETHER FinOps Verified](https://shields.io)](https://buy.stripe.com/6oU4gz5RKdC13eN5WD1RC01)
-[![MCP Compatible](https://shields.io)](https://buy.stripe.com/6oU4gz5RKdC13eN5WD1RC01)
-[![Compliance](https://shields.io)](./LEGAL_DPA_AND_TERMS.md)
+[![AETHER FinOps Verified](https://img.shields.io/badge/AETHER_FinOps-Zero_Egress_Verified-059669?style=for-the-badge)](https://buy.stripe.com/6oU4gz5RKdC13eN5WD1RC01)
+[![MCP Compatible](https://img.shields.io/badge/MCP_Server-Claude_Code_%7C_Cursor-0f172a?style=for-the-badge)](https://buy.stripe.com/6oU4gz5RKdC13eN5WD1RC01)
+[![Compliance](https://img.shields.io/badge/GDPR_Art.28_%7C_HIPAA_%7C_CCPA-Zero_Retention-0284c7?style=for-the-badge)](./LEGAL_DPA_AND_TERMS.md)
 
 **AETHER** is a deterministic, **Zero-Egress** compiler analysis engine and runtime privacy proxy that cuts OpenAI & Anthropic API spend by **65–82%**, blocks cross-file prompt injections (**OWASP LLM01**), and tokenizes **GDPR / HIPAA / PCI-DSS** data in volatile RAM with **0 bytes retained on disk**.
 

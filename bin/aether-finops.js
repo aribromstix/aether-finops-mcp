@@ -10,32 +10,38 @@ try { ts = require("typescript"); } catch { ts = require(path.join(process.env.H
 const STRIPE_39 = "https://buy.stripe.com/6oU4gz5RKdC13eN5WD1RC01";
 const STRIPE_149 = "https://buy.stripe.com/6oU4gz5RKdC13eN5WD1RC01";
 const STRIPE_299 = "https://buy.stripe.com/6oU4gz5RKdC13eN5WD1RC01";
-const GATEWAY_ENDPOINT = process.env.AETHER_GATEWAY_URL || "https://camera-cigarettes-persons-roger.trycloudflare.com";
 
 const args = process.argv.slice(2);
+if (args.includes("--mcp")) {
+  require("../mcp-server.js");
+  return;
+}
 const applyMode = args.includes("--apply");
 const dryRun = args.includes("--dry-run");
 const keyArg = (args.find(a => a.startsWith("--key=")) || "").split("=")[1] || process.env.AETHER_LICENSE_KEY || "";
 const targetDir = path.resolve(args.find(a => !a.startsWith("--")) || ".");
 
 function verifyKeyRemotely(k) {
+  try {
+    const crl = JSON.parse(fs.readFileSync(path.join(__dirname, "../core/revoked_keys.json"), "utf8"));
+    const h = crypto.createHash("sha256").update(String(k || "")).digest("hex");
+    if (Array.isArray(crl.revokedSha256) && crl.revokedSha256.includes(h)) return Promise.resolve(false);
+  } catch {}
+
   return new Promise((resolve) => {
-    if (!/^AETHER-LIVE-[0-9A-F]{16}-[0-9A-F]{16}$/.test(k || "")) return resolve(false);
+    if (!k || typeof k !== "string" || !k.startsWith("AETHER-KEY-")) return resolve(false);
     try {
-      const localStore = path.join(process.env.HOME, "Desktop/aether-arbitrage-node/aether_issued_keys.json");
-      if (fs.existsSync(localStore)) {
-        const db = JSON.parse(fs.readFileSync(localStore, "utf8"));
-        if (db[k] && db[k].active === true) return resolve(true);
-      }
-    } catch {}
-    const targetUrl = new URL("/v1/verify-key", GATEWAY_ENDPOINT);
-    const mod = targetUrl.protocol === "https:" ? https : http;
-    const req = mod.request(targetUrl, { method: "GET", headers: { "X-Aether-Key": k }, timeout: 4000 }, (res) => {
-      resolve(res.statusCode === 200);
-    });
-    req.on("error", () => resolve(false));
-    req.on("timeout", () => { req.destroy(); resolve(false); });
-    req.end();
+      const pubPem = fs.readFileSync(path.join(__dirname, "../core/vpc_public_key.pem"), "utf8");
+      const raw = k.slice("AETHER-KEY-".length);
+      const [pB64, sB64] = raw.split(".");
+      if (!pB64 || !sB64) return resolve(false);
+      const valid = crypto.verify(null, Buffer.from(pB64), pubPem, Buffer.from(sB64, "base64url"));
+      if (!valid) return resolve(false);
+      const claims = JSON.parse(Buffer.from(pB64, "base64url").toString("utf8"));
+      resolve(Date.now() <= claims.exp);
+    } catch {
+      resolve(false);
+    }
   });
 }
 
