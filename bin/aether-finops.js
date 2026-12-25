@@ -247,7 +247,7 @@ function verifyKeyRemotely(k) {
 
   const receiptHash = crypto.createHash("sha256").update(`${files.length}:${findings.length}:${totalWasteMo}`).digest("hex").slice(0, 24);
   console.log("\n======================================================================");
-  console.log("AETHER v15.0 POLYGLOT AST, CALL-GRAPH & OWASP LLM01 AUDITOR (ZERO-EGRESS)");
+  console.log("AETHER v18.0 SOVEREIGN POLYGLOT AST, CALL-GRAPH & OWASP LLM01 AUDITOR (ZERO-EGRESS)");
   console.log("======================================================================");
   console.log(`Scanned files   : ${files.length} (TS, JS, Python, Go, Rust, YAML/MCP)`);
   console.log(`Leaks & Risks   : ${findings.length} (Secrets exposed: ${secretsFound})`);
@@ -256,8 +256,10 @@ function verifyKeyRemotely(k) {
   if (applyMode) console.log(`Auto-Patches    : ${patchesApplied} file(s) authorized & verified (backup: *.aether-bak)`);
   findings.slice(0, 12).forEach((f, i) => console.log(`  ${i + 1}. [${f.rule}] ${f.file}:${f.line} (~$${f.waste}/mo)`));
   console.log("\n----------------------------------------------------------------------");
-  console.log(`TIER 1 — Unlock --apply Auto-Patch & Ed25519 Cert ($39) : ${STRIPE_39}`);
-  console.log(`TIER 2 — GitHub CI/CD Cost & OWASP Gate ($149/mo)       : ${STRIPE_149}`);
-  console.log(`TIER 3 — Runtime Edge Proxy & GDPR/HIPAA Vault ($299/mo): ${STRIPE_299}`);
+  console.log(`TIER 1 — Solo Repo Auto-Patch & Ed25519 ($39)       : https://buy.stripe.com/6oU4gz5RKdC13eN5WD1RC01`);
+  console.log(`TIER 2 — Multi-Repo Team Bundle ($79)               : https://buy.stripe.com/fZucN593WcxX16F98P1RC02`);
+  console.log(`TIER 3 — GitHub CI/CD Cost & OWASP Gate ($149/mo)   : https://buy.stripe.com/28E9AT6VO69z5mV4Sz1RC03`);
+  console.log(`TIER 4 — Runtime Edge Proxy & PII Vault ($299/mo)   : https://buy.stripe.com/3cIbJ1dkccxX5mV3Ov1RC04`);
+  console.log(`TIER 5 — Air-Gapped Enterprise VPC ($999/mo)        : https://buy.stripe.com/bJe6oH0xq9lLdTrcl11RC05`);
   console.log("----------------------------------------------------------------------\n");
 })();
