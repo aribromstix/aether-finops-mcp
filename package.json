@@ -1,0 +1,38 @@
+{
+  "name": "aether-finops-mcp",
+  "version": "18.0.0",
+  "description": "Zero-Egress 6-Language Deterministic AST FinOps Auditor, OWASP LLM01 Taint Analyzer, Reversible GDPR/HIPAA Vault & MCP Server.",
+  "main": "core/aether-engine.js",
+  "bin": {
+    "aether-finops-mcp": "./bin/aether-finops.js",
+    "aether-finops": "./bin/aether-finops.js"
+  },
+  "scripts": {
+    "start": "node ./bin/aether-finops.js .",
+    "mcp": "node ./mcp-server.js",
+    "vpc": "node ./vpc-server.js"
+  },
+  "keywords": [
+    "finops",
+    "llm",
+    "mcp",
+    "model-context-protocol",
+    "openai",
+    "anthropic",
+    "ai-security",
+    "owasp-llm",
+    "gdpr",
+    "hipaa",
+    "ast",
+    "zero-egress"
+  ],
+  "author": "AETHER Security & FinOps",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,8 @@
+name: 'AETHER FinOps & Secret Firewall'
+description: 'Zero-Egress deterministic AST auditor blocking LLM token leaks and hardcoded API keys in Pull Requests.'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run AETHER Zero-Egress AST & Secret Scan
+      shell: bash
+      run: node ${{ github.action_path }}/bin/aether-finops.js .

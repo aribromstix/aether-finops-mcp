@@ -1,0 +1,21 @@
+{
+  "@context": "https://aether-finops.io",
+  "type": "ZeroEgressDeterministicAuditProof",
+  "issuedAt": "2026-12-24T23:54:06.699Z",
+  "engine": "TypeScript-Compiler-AST-5.9.3",
+  "guarantees": {
+    "dataRetentionBytes": 0,
+    "networkEgressDuringScan": false,
+    "deterministicCompilationVerified": true
+  },
+  "metrics": {
+    "oodF1Score": "100.0%",
+    "evolutionDeltaF1": "+50.0%",
+    "adversarialSurvival": "100.0%",
+    "gatewayRps": 3272,
+    "gatewayP99Ms": "101.75",
+    "provenMonthlySavingsUsd": 2470
+  },
+  "signatureEd25519": "X8OFQEcj8iNa04QmPme8y1gb3qlczm4kdwAO6TUQ3+1ZGBhU4qerqnQEeRB8ktEol/LHw9Koums45c4XdjLpBA==",
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAPnqplepCyYBWa3Yt1JIiKMXPBpGmCK5f4xW14HVuW9I=\n-----END PUBLIC KEY-----\n"
+}

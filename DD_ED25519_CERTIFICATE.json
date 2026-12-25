@@ -1,0 +1,26 @@
+{
+  "schema": "AETHER-POLYGLOT-DD-ATTESTATION-V15.0",
+  "timestamp": "2026-12-25T01:05:47.986Z",
+  "languagesSupported": [
+    "TypeScript",
+    "JavaScript",
+    "Python",
+    "Go",
+    "Rust",
+    "Agent-YAML/JSON"
+  ],
+  "corpus30Metrics": {
+    "tp": 15,
+    "fp": 1,
+    "tn": 14,
+    "fn": 0,
+    "precisionPct": "93.8",
+    "recallPct": "100.0",
+    "f1Pct": "96.8",
+    "provenMonthlySavingsUsd": 10700
+  },
+  "selfAuditZeroFalsePositives": true,
+  "zeroEgressBytesRetained": 0,
+  "ed25519Signature": "C5Pimvt3SlLtHq3aBbc2wyfssFU5vC9tA56yZ1XOuCACyf3JFdP6A0kCekot8YuHNYBhUudZRXaOgkjHa7iWCg==",
+  "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAW2FghTaGxjkWaWKivD3g+ibaMQFmwzLTFOafpqQQP4s=\n-----END PUBLIC KEY-----\n"
+}
